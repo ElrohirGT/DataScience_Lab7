@@ -19,12 +19,14 @@
       pkgs = nixpkgsFor.${system};
       python = pkgs.python3.withPackages (p: [
         p.pyspark
+        p.nltk
       ]);
     in {
       default = pkgs.mkShell {
         packages = [
           python
           pkgs.black
+          pkgs.nltk-data.stopwords
           pkgs.pylint
         ];
       };
